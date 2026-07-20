@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://clfl1oo6ix5hb"]
+
+[ext_resource type="PackedScene" uid="uid://dvgbc12f0iik2" path="res://models/queball.blend" id="1_6mird"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_x8fbi"]
+friction = 0.15
+bounce = 0.8
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_xtoym"]
+radius = 0.028691417
+
+[node name="cue_ball" type="RigidBody3D" unique_id=258135743 groups=["balls", "cue_ball"]]
+mass = 0.165
+physics_material_override = SubResource("PhysicsMaterial_x8fbi")
+continuous_cd = true
+angular_damp = 0.8
+
+[node name="queball" parent="." unique_id=782823735 instance=ExtResource("1_6mird")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1439212384]
+shape = SubResource("SphereShape3D_xtoym")

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c1gc2hd2fgv3d"]
+
+[ext_resource type="PackedScene" uid="uid://dq57g0ns1ydnt" path="res://models/oneball.blend" id="1_x8fbi"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_j35ka"]
+friction = 0.15
+bounce = 0.8
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_xtoym"]
+radius = 0.028487774
+
+[node name="ball" type="RigidBody3D" unique_id=1710286228 groups=["balls"]]
+mass = 0.165
+physics_material_override = SubResource("PhysicsMaterial_j35ka")
+continuous_cd = true
+angular_damp = 0.8
+
+[node name="oneball" parent="." unique_id=1461661139 instance=ExtResource("1_x8fbi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0060804933, 0, 0.0033414513)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=752213761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0060804933, 0, 0.0033414513)
+shape = SubResource("SphereShape3D_xtoym")
